@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" aria-label="LINGO English and German Learning">
+  <defs>
+    <linearGradient id="bannerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="220" rx="24" fill="url(#bannerGrad)"/>
+  <circle cx="710" cy="40" r="90" fill="#FFFFFF" fill-opacity="0.08"/>
+  <circle cx="640" cy="195" r="70" fill="#FFFFFF" fill-opacity="0.08"/>
+  <text x="52" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" fill="#FFFFFF">LINGO</text>
+  <text x="52" y="138" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#E0E7FF">English &amp; German सीखें — बोलकर, सुनकर, आसानी से</text>
+  <rect x="52" y="158" width="132" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.18"/>
+  <text x="118" y="180" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">EN: Beg → Adv</text>
+  <rect x="198" y="158" width="132" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.18"/>
+  <text x="264" y="180" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#FFFFFF">DE: A1 → C2</text>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "appId": "com.lingo.hindilearner",
+  "appName": "LINGO",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#4f46e5"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "backgroundColor": "#4f46e5",
+      "showSpinner": false
+    }
+  }
+}

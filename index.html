@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="description" content="LINGO – Hindi-speaking beginners ke liye free mobile-first English aur German learning app." />
+  <title>LINGO – Learn English &amp; German</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Top App Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/icons/icon-192.png" alt="LINGO logo" />
+      <div>
+        <span>LINGO</span>
+        <span class="brand-sub">English &amp; German in Hindi</span>
+      </div>
+    </div>
+
+    <nav class="desktop-nav" aria-label="Primary Navigation">
+      <button type="button" data-nav="home" class="active">Home</button>
+      <button type="button" data-nav="english">English</button>
+      <button type="button" data-nav="german">German</button>
+      <button type="button" data-nav="ai">AI Teacher</button>
+      <button type="button" data-nav="vocab">Vocab</button>
+      <button type="button" data-nav="quiz">Quiz</button>
+      <button type="button" data-nav="progress">Progress</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <span class="streak-chip" title="Daily Streak">🔥 <span id="topbar-streak">0</span></span>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Offline Status Banner -->
+    <div id="offline-banner" class="offline-banner" role="status">
+      <span>Offline Mode: Cached lessons aur vocabulary kaam kar rahe hain.</span>
+    </div>
+
+    <div id="speech-support-note" class="note-box" style="display:none;"></div>
+
+    <!-- HOME DASHBOARD -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <h1 class="hero-title">Namaste! Aaj bolna seekhte hain.</h1>
+        <p class="hero-sub">English (Beginner → Advanced) aur German (A1 → C2) — aasaan Hindi explanations, audio pronunciation aur free AI demo teacher ke saath.</p>
+        <div class="hero-actions">
+          <button class="btn btn-white" id="btn-continue-learning" type="button">Continue Learning →</button>
+          <button class="btn btn-ghost-white" data-nav="ai" type="button">Talk to AI Teacher</button>
+        </div>
+      </div>
+
+      <!-- Daily Goal -->
+      <div class="card mt-2">
+        <div class="flex-between">
+          <strong>Daily Learning Goal</strong>
+          <span class="text-small text-muted" id="home-goal-text">0 / 15 min (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="home-goal-bar" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-lessons">0</div>
+          <div class="stat-label">Lessons Done</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-vocab">0</div>
+          <div class="stat-label">Words Learned</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-time">0m</div>
+          <div class="stat-label">Learning Time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-streak">0d</div>
+          <div class="stat-label">Daily Streak</div>
+        </div>
+      </div>
+
+      <!-- Course Cards -->
+      <div class="section-header">
+        <h2>Your Courses</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card card-interactive">
+          <div class="flex-between">
+            <span class="badge badge-en">EN • 6 Levels</span>
+            <span class="text-small text-muted" id="home-en-meta">0/8 lessons • 0%</span>
+          </div>
+          <h3 style="margin:10px 0 4px;">English Course</h3>
+          <p class="text-small text-muted" style="margin:0 0 8px;">Beginner se Advanced — daily conversations, speaking, listening aur workplace English.</p>
+          <div class="progress-track"><div class="progress-fill en" id="home-en-progress" style="width:0%;"></div></div>
+          <button class="btn btn-primary btn-sm mt-1" data-nav="english" type="button">Open English Course</button>
+        </div>
+
+        <div class="card card-interactive">
+          <div class="flex-between">
+            <span class="badge badge-de">DE • A1 → C2</span>
+            <span class="text-small text-muted" id="home-de-meta">0/8 lessons • 0%</span>
+          </div>
+          <h3 style="margin:10px 0 4px;">German (Deutsch) Course</h3>
+          <p class="text-small text-muted" style="margin:0 0 8px;">Alphabet, Hindi script उच्चारण, numbers, greetings aur A1 se C2 roadmap.</p>
+          <div class="progress-track"><div class="progress-fill de" id="home-de-progress" style="width:0%;"></div></div>
+          <button class="btn btn-primary btn-sm mt-1" data-nav="german" type="button">Open German Course</button>
+        </div>
+      </div>
+
+      <!-- Today's Word & Daily Challenge -->
+      <div class="section-header">
+        <h2>Today's Focus</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card" id="home-today-word"></div>
+        <div class="card">
+          <div class="flex-between mb-1">
+            <strong>Daily Speaking Challenge</strong>
+            <span class="badge badge-secondary">Free Practice</span>
+          </div>
+          <div id="home-daily-challenge"></div>
+          <div class="flex-wrap mt-2">
+            <button class="btn btn-outline btn-sm" data-nav="vocab" type="button">Vocab Flashcards</button>
+            <button class="btn btn-outline btn-sm" data-nav="quiz" type="button">Take a Quiz</button>
+            <button class="btn btn-outline btn-sm" data-nav="progress" type="button">My Progress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGLISH COURSE -->
+    <section id="view-english" class="view">
+      <h1 class="page-title">English Learning Course</h1>
+      <p class="page-sub">Beginner → Elementary → Pre-Intermediate → Intermediate → Upper-Intermediate → Advanced</p>
+      <div id="english-container"></div>
+    </section>
+
+    <!-- GERMAN COURSE -->
+    <section id="view-german" class="view">
+      <h1 class="page-title">German Learning Course (Deutsch)</h1>
+      <p class="page-sub">A1 → A2 → B1 → B2 → C1 → C2 — हिंदी उच्चारण और आसान ग्रामर टिप्स के साथ</p>
+      <div id="german-container"></div>
+    </section>
+
+    <!-- AI CONVERSATION TEACHER -->
+    <section id="view-ai" class="view">
+      <h1 class="page-title">AI Conversation Teacher</h1>
+      <p class="page-sub">English या German चुनें, बातचीत करें और प्यार से हिंदी में corrections पाएँ।</p>
+      <div id="ai-container"></div>
+    </section>
+
+    <!-- VOCABULARY BUILDER -->
+    <section id="view-vocab" class="view">
+      <h1 class="page-title">Vocabulary Builder</h1>
+      <p class="page-sub">Flashcards पलटें, सही उच्चारण सुनें और पसंदीदा शब्द ★ सेव करें।</p>
+      <div id="vocab-container"></div>
+    </section>
+
+    <!-- QUIZZES & TESTS -->
+    <section id="view-quiz" class="view">
+      <h1 class="page-title">Quizzes &amp; Listening Tests</h1>
+      <p class="page-sub">MCQ, Fill in the blanks, Translation aur Audio listening practice — turant Hindi explanation ke saath.</p>
+      <div id="quiz-container"></div>
+    </section>
+
+    <!-- PROGRESS TRACKING -->
+    <section id="view-progress" class="view">
+      <h1 class="page-title">Your Progress &amp; Insights</h1>
+      <p class="page-sub">Apna streak, quiz history, weak topics aur daily goals yahan track karein.</p>
+      <div id="progress-container"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" data-nav="home" class="active"><span class="nav-icon">🏠</span><span>Home</span></button>
+    <button type="button" data-nav="english"><span class="nav-icon">EN</span><span>English</span></button>
+    <button type="button" data-nav="german"><span class="nav-icon">DE</span><span>German</span></button>
+    <button type="button" data-nav="ai"><span class="nav-icon">🤖</span><span>AI Chat</span></button>
+    <button type="button" data-nav="vocab"><span class="nav-icon">📚</span><span>Vocab</span></button>
+    <button type="button" data-nav="quiz"><span class="nav-icon">📝</span><span>Quiz</span></button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts loaded in dependency order (works on file://, GitHub Pages & Capacitor) -->
+  <script src="js/progress.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/english.js"></script>
+  <script src="js/german.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/vocabulary.js"></script>
+  <script src="js/quizzes.js"></script>
+  <script src="js/ai-teacher.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

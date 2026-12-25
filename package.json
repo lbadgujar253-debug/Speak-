@@ -1,0 +1,29 @@
+{
+  "name": "lingo-language-app",
+  "version": "1.0.0",
+  "description": "LINGO – Mobile-first English & German learning app for Hindi speakers (PWA + Capacitor Android ready)",
+  "main": "index.html",
+  "scripts": {
+    "prepare:www": "node -e \"const fs=require('fs'),p=require('path');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www',{recursive:true});['index.html','manifest.webmanifest','sw.js','assets','css','js'].forEach(item=>fs.cpSync(item,p.join('www',item),{recursive:true}));console.log('www/ folder ready for Capacitor');\"",
+    "android:sync": "npm run prepare:www && npx cap sync android",
+    "android:open": "npx cap open android",
+    "serve": "npx serve . -l 8080",
+    "test:syntax": "node --check js/progress.js && node --check js/speech.js && node --check js/english.js && node --check js/german.js && node --check js/lessons.js && node --check js/vocabulary.js && node --check js/quizzes.js && node --check js/ai-teacher.js && node --check js/app.js && node --check sw.js && echo \"All JS syntax OK\""
+  },
+  "keywords": [
+    "english-learning",
+    "german-learning",
+    "hindi",
+    "pwa",
+    "capacitor",
+    "android"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/core": "^6.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.0"
+  }
+}
